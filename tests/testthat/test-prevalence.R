@@ -456,3 +456,20 @@ test_that("sex = NA with all values NA does not stop computation", {
     )
   )
 })
+
+test_that("all documented oedema values are supported", {
+  prevalence_with_oedema <- function(oedema) {
+    anthro_prevalence(
+      sex = c(1, 2, 2, 1),
+      age = c(1001, 1000, 1010, 1000),
+      weight = c(18, 15, 10, 15),
+      lenhei = c(100, 80, 100, 100),
+      oedema = oedema
+    )
+  }
+  expected <- prevalence_with_oedema(c("n", "n", "n", "y"))
+  expect_equal(prevalence_with_oedema(c("N", "N", "N", "Y")), expected)
+  expect_equal(prevalence_with_oedema(c("2", "2", "2", "1")), expected)
+  expect_equal(prevalence_with_oedema(c(2, 2, 2, 1)), expected)
+  expect_equal(prevalence_with_oedema(c("n", NA, "n", "y")), expected)
+})

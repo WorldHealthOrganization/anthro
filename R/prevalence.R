@@ -257,7 +257,7 @@ anthro_prevalence <- function(
     is.character(input[["oedema"]]),
     all(
       !is.na(input[["oedema"]]) &
-        oedema %in% c("n", "y")
+        input[["oedema"]] %in% c("n", "y")
     )
   )
   oedema_to_n <- !is.na(input[["age_in_days"]]) & input[["age_in_days"]] > 1826

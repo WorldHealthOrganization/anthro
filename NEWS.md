@@ -1,5 +1,11 @@
 # anthro (development version)
 
+## Bugfix
+
+* `anthro_prevalence` now accepts all documented values of `oedema` (`"N"`,
+  `"Y"`, `"1"`, `"2"` and missing values). Previously any value other than
+  `"n"` and `"y"` resulted in an error.
+
 # anthro 1.1.0
 
 ## Method
